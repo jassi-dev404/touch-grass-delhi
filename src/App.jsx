@@ -31,7 +31,7 @@ const items = [
   { src: nitik3, alt: "nitik wow very cool guy", title: "nitik the vice-head organizer" },
   { src: jassi2, alt: "yes its me, same person coding this at 4am", title: "jassi the chief tech organizer" },
   { src: nitik2, alt: "nitik wow very cool guy", title: "nitik the vice-head organizer" },
-  { src: aadarsh1, alt: "yes he did something", title: "aadarsh from logistics department" },
+  { src: aadarsh1, alt: "yes he did something", title: "aadarsh the logistics organizers" },
   { src: vansh2, alt: "the designer (who is late many times)", title: "vansh the chief design organizer" },
   { src: vansh1, alt: "the designer (who is late many times)", title: "vansh the chief design organizer" }
 ];
