@@ -11,11 +11,15 @@ import mlh from "./assets/mlh-logo-black.png"
 import organizers_t from "./assets/organizers_t.png";
 import aditya1 from "./assets/pics/aditya1.jpeg";
 import jassi1 from "./assets/pics/jassi1.jpeg";
+import aadarsh2 from "./assets/pics/aadarsh2.jpg";
+import nitik4 from "./assets/pics/nitik4.jpg"
+import aditya3 from "./assets/pics/aditya3.jpg"
 import jassi2 from "./assets/pics/jassi2.jpeg";
 import nitik2 from "./assets/pics/nitik2.jpeg";
 import aditya2 from "./assets/pics/aditya2.jpg";
 import nitik3 from "./assets/pics/nitik3.jpeg";
-import jassi3 from "./assets/pics/jassi3.jpg"
+import jassi3 from "./assets/pics/jassi3.jpg";
+import jassi4 from "./assets/pics/jassi4.jpg";
 import grass_h from "./assets/grass_hand.png";
 import details_h from "./assets/details_head.png";
 import main_img from "./assets/main_head.png";
@@ -27,15 +31,19 @@ import aadarsh1 from "./assets/pics/aadarsh1.jpeg";
 
 const items = [
   { src: aditya1, alt: "Aditya very nice", title: "aditya the head organizer" },
-  { src: aditya2, alt: "Aditya with flowers", title: "aditya the head organizer" },
-  { src: jassi1, alt: "yes its me, same person coding this at 4am now with nitik", title: "jassi the chief tech organizer (with nitik)" },
-  { src: nitik3, alt: "nitik wow very cool guy", title: "nitik the vice-head organizer" },
-  { src: jassi2, alt: "nitik wow very cool guy", title: "nitik the chief vice-head organizer (with jassi)" },
   { src: jassi3, alt: "yes its me, same person coding this at 4am", title: "jassi the chief tech organizer" },
-  { src: nitik2, alt: "nitik wow very cool guy", title: "nitik the vice-head organizer" },
-  { src: aadarsh1, alt: "yes he did something", title: "aadarsh the logistics organizers" },
+  { src: nitik4, alt: "nitik and jassi wow very cool guys", title: "nitik the vice-head organizer and jassi the chief tech organizer" },
   { src: vansh2, alt: "the designer (who is late many times)", title: "vansh the chief design organizer" },
-  { src: vansh1, alt: "the designer (who is late many times)", title: "vansh the chief design organizer" }
+  { src: aadarsh2, alt: "yes he did something very very cool", title: "aadarsh the logistics organizers" },
+  { src: jassi1, alt: "yes its me, same person coding this at 4am now with nitik", title: "jassi the chief tech organizer (with nitik)" },
+  { src: nitik2, alt: "nitik wow very cool guy", title: "nitik the vice-head organizer" },
+  { src: aditya2, alt: "Aditya very very", title: "aditya the head organizer" },
+  { src: jassi4, alt: "yes its me, same person coding this at 4am", title: "jassi the chief tech organizer" },
+  { src: vansh1, alt: "the designer (who is late many times)", title: "vansh the chief design organizer" },
+  { src: nitik3, alt: "nitik wow very cool guy", title: "nitik the vice-head organizer" },
+  { src: aadarsh1, alt: "yes he did something", title: "aadarsh the logistics organizers" },
+  { src: jassi2, alt: "nitik wow very cool guy", title: "nitik the chief vice-head organizer (with jassi)" },
+  { src: aditya3, alt: "Aditya very nice organizer who is head", title: "aditya the head organizer" }
 ];
 
 const imageLogos = [
