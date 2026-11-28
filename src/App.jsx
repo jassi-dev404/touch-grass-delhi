@@ -15,6 +15,7 @@ import jassi2 from "./assets/pics/jassi2.jpeg";
 import nitik2 from "./assets/pics/nitik2.jpeg";
 import aditya2 from "./assets/pics/aditya2.jpg";
 import nitik3 from "./assets/pics/nitik3.jpeg";
+import jassi3 from "./assets/pics/jassi3.jpg"
 import grass_h from "./assets/grass_hand.png";
 import details_h from "./assets/details_head.png";
 import main_img from "./assets/main_head.png";
@@ -29,7 +30,8 @@ const items = [
   { src: aditya2, alt: "Aditya with flowers", title: "aditya the head organizer" },
   { src: jassi1, alt: "yes its me, same person coding this at 4am now with nitik", title: "jassi the chief tech organizer (with nitik)" },
   { src: nitik3, alt: "nitik wow very cool guy", title: "nitik the vice-head organizer" },
-  { src: jassi2, alt: "yes its me, same person coding this at 4am", title: "jassi the chief tech organizer" },
+  { src: jassi2, alt: "nitik wow very cool guy", title: "nitik the chief vice-head organizer (with jassi)" },
+  { src: jassi3, alt: "yes its me, same person coding this at 4am", title: "jassi the chief tech organizer" },
   { src: nitik2, alt: "nitik wow very cool guy", title: "nitik the vice-head organizer" },
   { src: aadarsh1, alt: "yes he did something", title: "aadarsh the logistics organizers" },
   { src: vansh2, alt: "the designer (who is late many times)", title: "vansh the chief design organizer" },
@@ -203,55 +205,6 @@ function App() {
         </div>
 
         <hr />
-
-        <div className="flex flex-col justify-center items-center gap-6 py-10 px-4 w-full">
-          <div className="flex flex-wrap justify-center items-center gap-6 md:gap-12">
-            <a
-              href="https://www.instagram.com/touchgrassdelhi?xtok=MWJmMTBzMW92ajU1cg=="
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-2xl md:text-3xl font-mono text-[#b5ff00] hover:underline hover:underline-offset-4 transition-all duration-300"
-            >
-              INSTAGRAM
-            </a>
-            <a
-              href="mailto:touchgrasshackathon@gmail.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-2xl md:text-3xl font-mono text-[#b5ff00] hover:underline hover:underline-offset-4 transition-all duration-300"
-            >
-              EMAIL
-            </a>
-            <a
-              href="tel:+919354232874"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-2xl md:text-3xl font-mono text-[#b5ff00] hover:underline hover:underline-offset-4 transition-all duration-300"
-            >
-              PHONE/WHATSAPP
-            </a>
-          </div>
-
-          <hr className="w-full border-t-2 border-[#3d6c03]/30" />
-
-          <p className="text-xl md:text-2xl font-mono text-[#3d6c03]">
-            made with love by{" "}
-            <a
-              href="https://github.com/jassi-dev404"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[#b5ff00] hover:text-[#3d6c03] underline underline-offset-4 transition-all duration-300"
-            >
-              jassi
-            </a>
-          </p>
-
-          <img
-            src={logo}
-            alt="Touch Grass Delhi"
-            className="block md:hidden object-cover transition-transform duration-500 hover:rotate-10 z-30 h-16 mt-2 scale-400"
-          />
-        </div>
 
         <hr />
       </div>

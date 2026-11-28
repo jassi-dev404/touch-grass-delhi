@@ -1,4 +1,4 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 const THEMES = {
   dark: {
@@ -12,12 +12,7 @@ const THEMES = {
     '--pn-pill': 'linear-gradient(180deg, #ffffff 0%, #ebebf0 100%)',
     '--pn-pill-ink': '#121016',
     '--pn-pill-shadow': 'inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 6px 16px -6px rgba(0, 0, 0, 0.6)',
-    '--pn-dot': '#f4f4f5',
-    '--pn-ring': 'rgba(244, 244, 245, 0.55)',
-    '--pn-row-hover': 'rgba(255, 255, 255, 0.06)',
-    '--pn-tile': 'linear-gradient(180deg, #3a3644 0%, #27242f 100%)',
-    '--pn-tile-rim':
-      'inset 0 0 0 1px rgba(255, 255, 255, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 4px 10px -4px rgba(0, 0, 0, 0.7)'
+    '--pn-ring': 'rgba(244, 244, 245, 0.55)'
   },
   light: {
     '--pn-surface': 'rgba(240, 240, 243, 0.8)',
@@ -30,186 +25,68 @@ const THEMES = {
     '--pn-pill': 'linear-gradient(180deg, #2c2c31 0%, #18181b 100%)',
     '--pn-pill-ink': '#ffffff',
     '--pn-pill-shadow': 'inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 6px 14px -6px rgba(24, 24, 27, 0.45)',
-    '--pn-dot': '#18181b',
-    '--pn-ring': 'rgba(24, 24, 27, 0.45)',
-    '--pn-row-hover': 'rgba(24, 24, 27, 0.05)',
-    '--pn-tile': 'linear-gradient(180deg, #ffffff 0%, #f6f6f8 100%)',
-    '--pn-tile-rim':
-      'inset 0 0 0 1px rgba(24, 24, 27, 0.08), inset 0 1px 0 rgba(255, 255, 255, 1), 0 4px 10px -5px rgba(24, 24, 27, 0.25)'
+    '--pn-ring': 'rgba(24, 24, 27, 0.45)'
   }
 };
 
 const SIZES = {
-  sm: {
-    '--pn-h': '36px',
-    '--pn-pad': '3px',
-    '--pn-inner': '30px',
-    '--pn-x': '10px',
-    '--pn-font': '12px',
-    '--pn-gap': '4px',
-    '--pn-mark': '18px'
-  },
-  md: {
-    '--pn-h': '44px',
-    '--pn-pad': '4px',
-    '--pn-inner': '36px',
-    '--pn-x': '16px',
-    '--pn-font': '14px',
-    '--pn-gap': '8px',
-    '--pn-mark': '22px'
-  },
-  lg: {
-    '--pn-h': '52px',
-    '--pn-pad': '5px',
-    '--pn-inner': '42px',
-    '--pn-x': '20px',
-    '--pn-font': '15px',
-    '--pn-gap': '10px',
-    '--pn-mark': '26px'
-  }
+  sm: { '--pn-h': '36px', '--pn-pad': '3px', '--pn-x': '10px', '--pn-font': '12px', '--pn-gap': '4px' },
+  md: { '--pn-h': '44px', '--pn-pad': '4px', '--pn-x': '16px', '--pn-font': '14px', '--pn-gap': '8px' },
+  lg: { '--pn-h': '52px', '--pn-pad': '5px', '--pn-x': '20px', '--pn-font': '15px', '--pn-gap': '10px' }
 };
 
 const ROOT =
-  'group/nav relative inline-flex max-w-full items-center gap-[var(--pn-gap)] text-[length:var(--pn-font)] leading-none [-webkit-tap-highlight-color:transparent] [--pn-roll:calc(var(--pn-inner)/2_+_0.7em)] data-[collapsed]:flex data-[collapsed]:w-full data-[collapsed]:justify-between data-[layout=joined]:gap-[2px] data-[layout=joined]:rounded-full data-[layout=joined]:p-[var(--pn-pad)] data-[items=pill]:[--pn-item-gap:3px] data-[panel]:[background:transparent] data-[panel]:[box-shadow:none] data-[panel]:[-webkit-backdrop-filter:none] data-[panel]:[backdrop-filter:none]';
+  'group/nav relative inline-flex max-w-full items-center gap-[var(--pn-gap)] text-[length:var(--pn-font)] leading-none [-webkit-tap-highlight-color:transparent]';
 const SURFACE =
   '[background:var(--pn-surface)] [box-shadow:var(--pn-shadow)] [-webkit-backdrop-filter:var(--pn-blur)] [backdrop-filter:var(--pn-blur)]';
 const RIM =
   'pointer-events-none absolute inset-0 z-[4] rounded-[inherit] [box-shadow:inset_0_0_0_1px_var(--pn-edge),inset_0_1px_0_var(--pn-rim)]';
-const ROOT_RIM =
-  'pointer-events-none absolute inset-0 z-[4] rounded-[inherit] [box-shadow:inset_0_0_0_1px_var(--pn-edge),inset_0_1px_0_var(--pn-rim)] group-data-[panel]/nav:opacity-0';
-const LOGO =
-  'relative z-[2] inline-grid h-[var(--pn-h)] w-[var(--pn-h)] flex-none place-items-center rounded-full group-data-[layout=joined]/nav:h-[var(--pn-inner)] group-data-[layout=joined]/nav:w-[var(--pn-inner)]';
-const LOGO_LINK =
-  'absolute inset-0 grid place-items-center rounded-[inherit] text-[var(--pn-strong)] no-underline outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--pn-ring)]';
-const MARK =
-  'grid h-[var(--pn-mark)] w-[var(--pn-mark)] place-items-center [&_img]:block [&_img]:h-full [&_img]:w-full [&_img]:object-contain [&_svg]:block [&_svg]:h-full [&_svg]:w-full';
-const BAR =
-  'relative z-[1] box-border flex h-[var(--pn-h)] min-w-0 items-center rounded-full p-[var(--pn-pad)] group-data-[layout=joined]/nav:h-[var(--pn-inner)] group-data-[layout=joined]/nav:p-0';
+const BAR = 'relative z-[1] box-border flex h-[var(--pn-h)] min-w-0 items-center rounded-full p-[var(--pn-pad)]';
 const TRACK = 'relative h-full';
-const LIST = 'm-0 flex h-full list-none items-stretch gap-[var(--pn-item-gap,2px)] p-0';
+const LIST = 'm-0 flex h-full list-none items-stretch gap-[2px] p-0';
 const SLOT = 'group/slot flex';
 const ITEM =
-  'relative isolate inline-flex h-full cursor-pointer items-center justify-center overflow-hidden whitespace-nowrap rounded-full border-0 px-[var(--pn-x)] [background:none] [font-family:inherit] [font-size:inherit] [line-height:inherit] font-medium tracking-[-0.005em] text-[var(--pn-text)] no-underline outline-none transition-[color] duration-[250ms] ease-[ease] group-data-[lit]/slot:text-[var(--pn-strong)] aria-[current=page]:text-[var(--pn-strong)] group-data-[items=pill]/nav:[background:var(--pn-tile)] group-data-[items=pill]/nav:[box-shadow:var(--pn-tile-rim)] group-data-[items=pill]/nav:text-[var(--pn-strong)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[color:var(--pn-ring)] motion-reduce:transition-none';
-const FACE =
-  'inline-flex items-center gap-[0.45em] transition-transform duration-[360ms] ease-[cubic-bezier(0.22,1,0.36,1)] [&_svg]:h-[1.15em] [&_svg]:w-[1.15em] [&_svg]:flex-none group-data-[on]/slot:-translate-y-[var(--pn-roll)] group-data-[on]/slot:duration-500 group-data-[hover]/slot:-translate-y-[var(--pn-roll)] group-data-[hover]/slot:duration-500 motion-reduce:transition-none';
-const FACE_ALT =
-  'absolute inset-0 inline-flex translate-y-[var(--pn-roll)] items-center justify-center gap-[0.45em] text-[var(--pn-pill-ink)] transition-transform duration-[360ms] ease-[cubic-bezier(0.22,1,0.36,1)] [&_svg]:h-[1.15em] [&_svg]:w-[1.15em] [&_svg]:flex-none group-data-[on]/slot:translate-y-0 group-data-[on]/slot:duration-500 group-data-[hover]/slot:translate-y-0 group-data-[hover]/slot:duration-500 motion-reduce:transition-none';
-const FILL =
-  'pointer-events-none absolute left-1/2 top-full z-[-1] h-[var(--pn-fill,200%)] w-[var(--pn-fill,200%)] scale-0 rounded-full [background:var(--pn-pill)] [margin:calc(var(--pn-fill,200%)/-2)_0_0_calc(var(--pn-fill,200%)/-2)] transition-transform duration-[360ms] ease-[cubic-bezier(0.4,0,0.2,1)] group-data-[on]/slot:scale-100 group-data-[on]/slot:duration-[550ms] group-data-[on]/slot:ease-[cubic-bezier(0.22,1,0.36,1)] group-data-[hover]/slot:scale-100 group-data-[hover]/slot:duration-[550ms] group-data-[hover]/slot:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none';
+  'relative isolate inline-flex h-full cursor-pointer items-center justify-center overflow-hidden whitespace-nowrap rounded-full border-0 px-[var(--pn-x)] [background:none] [font-family:inherit] [font-size:inherit] [line-height:inherit] font-medium tracking-[-0.005em] text-[var(--pn-text)] no-underline outline-none transition-[color] duration-[250ms] ease-[ease] group-data-[lit]/slot:text-[var(--pn-strong)] aria-[current=page]:text-[var(--pn-strong)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[color:var(--pn-ring)] motion-reduce:transition-none';
+const FACE = 'inline-flex items-center gap-[0.45em]';
 const GLIDE =
   'pointer-events-none absolute inset-y-0 left-0 w-0 origin-center rounded-full opacity-0 [background:var(--pn-pill)] [box-shadow:var(--pn-pill-shadow)] will-change-[transform,width,opacity] group-data-[focus]/nav:[box-shadow:var(--pn-pill-shadow),0_0_0_2px_var(--pn-ring)]';
 const INK =
-  'pointer-events-none absolute inset-0 flex items-stretch gap-[var(--pn-item-gap,2px)] text-[var(--pn-pill-ink)] [clip-path:inset(0_100%_0_0)]';
+  'pointer-events-none absolute inset-0 flex items-stretch gap-[2px] text-[var(--pn-pill-ink)] [clip-path:inset(0_100%_0_0)]';
 const INK_ITEM =
-  'inline-flex h-full items-center justify-center gap-[0.45em] whitespace-nowrap px-[var(--pn-x)] font-medium tracking-[-0.005em] [&_svg]:h-[1.15em] [&_svg]:w-[1.15em] [&_svg]:flex-none';
-const DOT =
-  'pointer-events-none absolute bottom-[calc((var(--pn-inner)_-_var(--pn-font))/4_-_2px)] left-0 -ml-[2px] h-[4px] w-[4px] rounded-full opacity-0 [background:var(--pn-dot)] transition-[background-color] duration-300 ease-[ease] will-change-[transform,opacity] group-data-[dot-lit]/nav:[background:var(--pn-pill-ink)]';
-const TOGGLE =
-  'relative z-[3] inline-grid h-[var(--pn-h)] w-[var(--pn-h)] flex-none cursor-pointer place-items-center rounded-full border-0 p-0 text-[var(--pn-strong)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--pn-ring)] group-data-[layout=joined]/nav:h-[var(--pn-inner)] group-data-[layout=joined]/nav:w-[var(--pn-inner)]';
-const TOGGLE_BARE = 'bg-transparent';
-const BURGER = 'relative h-[10px] w-[16px]';
-const LINE_TOP =
-  'absolute left-0 top-[1.5px] h-[1.5px] w-full rounded-[2px] bg-current transition-[top,rotate] duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-data-[open]/nav:top-[4.25px] group-data-[open]/nav:rotate-45 motion-reduce:transition-none';
-const LINE_BOTTOM =
-  'absolute left-0 top-[7px] h-[1.5px] w-full rounded-[2px] bg-current transition-[top,rotate] duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-data-[open]/nav:top-[4.25px] group-data-[open]/nav:-rotate-45 motion-reduce:transition-none';
-const PANEL =
-  'absolute inset-x-0 top-0 z-[1] box-border rounded-[24px] px-[6px] pb-[6px] pt-[calc(var(--pn-h)_+_10px)] group-data-[layout=joined]/nav:pt-[calc(var(--pn-h)_+_4px)]';
-const MENU = 'm-0 flex list-none flex-col gap-[2px] p-0';
-const ROW =
-  'box-border flex h-[calc(var(--pn-h)_+_2px)] w-full cursor-pointer items-center gap-[10px] rounded-[18px] border-0 px-[16px] text-left [background:none] [font-family:inherit] text-[length:calc(var(--pn-font)_+_1px)] leading-none font-medium text-[var(--pn-strong)] no-underline outline-none transition-[background-color] duration-200 ease-[ease] [&_svg]:h-[1.15em] [&_svg]:w-[1.15em] [&_svg]:flex-none hover:[background:var(--pn-row-hover)] aria-[current=page]:[background:var(--pn-pill)] aria-[current=page]:[box-shadow:var(--pn-pill-shadow)] aria-[current=page]:text-[var(--pn-pill-ink)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[color:var(--pn-ring)] motion-reduce:transition-none';
-const MEASURE = 'pointer-events-none invisible absolute left-0 top-0 flex gap-[2px]';
-
-const DEFAULT_ITEMS = [
-  { label: 'Home', href: '#' },
-  { label: 'Work', href: '#work' },
-  { label: 'About', href: '#about' },
-  { label: 'Contact', href: '#contact' }
-];
+  'inline-flex h-full items-center justify-center gap-[0.45em] whitespace-nowrap px-[var(--pn-x)] font-medium tracking-[-0.005em]';
 
 const EASE_OUT = 'cubic-bezier(0.22, 1, 0.36, 1)';
-
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
-const contrastInk = color => {
-  const hex = String(color || '')
-    .trim()
-    .replace('#', '');
-  if (!/^([0-9a-f]{3}|[0-9a-f]{6})$/i.test(hex)) return null;
-  const full =
-    hex.length === 3
-      ? hex
-          .split('')
-          .map(c => c + c)
-          .join('')
-      : hex;
-  const channel = index => {
-    const value = parseInt(full.slice(index, index + 2), 16) / 255;
-    return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
-  };
-  const luminance = 0.2126 * channel(0) + 0.7152 * channel(2) + 0.0722 * channel(4);
-  return luminance > 0.36 ? '#121016' : '#ffffff';
-};
-
-const readVar = (element, name) => parseFloat(getComputedStyle(element).getPropertyValue(name)) || 0;
-
 const PillNav = ({
-  logo,
-  logoAlt = 'Logo',
-  logoHref = '#',
-  items = DEFAULT_ITEMS,
+  items = [],
   activeHref,
   defaultActiveIndex = 0,
-  onItemClick,
-  linkComponent: LinkComponent = 'a',
   theme = 'dark',
-  layout = 'split',
   size = 'md',
   surface = 'glass',
-  itemStyle = 'pill',
-  hoverEffect = 'fill',
-  indicator = 'dot',
-  highlightColor,
-  highlightTextColor,
-  barColor,
-  textColor,
+  hoverEffect = 'glide',
+  indicator = 'pill',
   bounce = 0.3,
   stretch = 0.5,
   intro = true,
-  collapse = 'auto',
-  onMenuToggle,
   ariaLabel = 'Main',
   className = '',
   style
 }) => {
-  const panelId = useId();
   const rootRef = useRef(null);
   const barRef = useRef(null);
   const trackRef = useRef(null);
   const glideRef = useRef(null);
   const inkRef = useRef(null);
-  const dotRef = useRef(null);
-  const logoRef = useRef(null);
-  const markRef = useRef(null);
-  const toggleRef = useRef(null);
-  const panelRef = useRef(null);
-  const measureRef = useRef(null);
-  const measureListRef = useRef(null);
   const slotRefs = useRef([]);
   const engineRef = useRef(null);
   const introRef = useRef(intro);
   const slideRef = useRef(false);
-  const pendingRef = useRef(null);
   const [selected, setSelected] = useState(defaultActiveIndex);
-  const [collapsed, setCollapsed] = useState(collapse === 'always');
-  const [open, setOpen] = useState(false);
-  const [panelShown, setPanelShown] = useState(false);
 
   const controlled = activeHref !== undefined;
   const activeIndex = controlled ? items.findIndex(item => item.href === activeHref) : selected;
-  const joined = layout === 'joined';
-  const hasLogo = Boolean(logo);
-  const fill = hoverEffect === 'fill';
-  const glide = !fill && (hoverEffect === 'glide' || indicator === 'pill');
 
   const settings = {
     hoverEffect,
@@ -224,32 +101,9 @@ const PillNav = ({
   const palette = THEMES[theme] ?? THEMES.dark;
   const vars = { ...palette, ...(SIZES[size] ?? SIZES.md) };
   if (surface === 'glass') vars['--pn-blur'] = 'blur(20px) saturate(1.6)';
-  if (surface === 'solid') {
+  else if (surface === 'solid') {
     vars['--pn-surface'] = palette['--pn-solid'];
     vars['--pn-blur'] = 'none';
-  }
-  if (surface === 'none') {
-    vars['--pn-surface'] = 'transparent';
-    vars['--pn-shadow'] = 'none';
-    vars['--pn-blur'] = 'none';
-    vars['--pn-edge'] = 'transparent';
-    vars['--pn-rim'] = 'transparent';
-  }
-  if (barColor) {
-    vars['--pn-surface'] = barColor;
-    vars['--pn-solid'] = barColor;
-  }
-  if (textColor) {
-    vars['--pn-strong'] = textColor;
-    vars['--pn-text'] = `color-mix(in srgb, ${textColor} 64%, transparent)`;
-  }
-  if (highlightColor) {
-    vars['--pn-pill'] = highlightColor;
-    vars['--pn-dot'] = highlightColor;
-    vars['--pn-pill-shadow'] = 'inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 6px 16px -6px rgba(0, 0, 0, 0.45)';
-    vars['--pn-pill-ink'] = highlightTextColor || contrastInk(highlightColor) || palette['--pn-pill-ink'];
-  } else if (highlightTextColor) {
-    vars['--pn-pill-ink'] = highlightTextColor;
   }
 
   useEffect(() => {
@@ -265,9 +119,6 @@ const PillNav = ({
       pop: 1,
       press: 1,
       pressVelocity: 0,
-      dotX: 0,
-      dotVelocity: 0,
-      dotAlpha: 0,
       hover: -1,
       focus: false,
       sliding: false,
@@ -287,39 +138,26 @@ const PillNav = ({
       trackWidth = track.offsetWidth;
       trackHeight = track.offsetHeight;
       slotRefs.current.forEach((slot, index) => {
-        if (!slot) return;
-        rects[index] = { left: slot.offsetLeft, width: slot.offsetWidth };
-        const reach = Math.ceil(2 * Math.sqrt((slot.offsetWidth / 2) ** 2 + slot.offsetHeight ** 2)) + 2;
-        slot.style.setProperty('--pn-fill', `${reach}px`);
+        if (slot) rects[index] = { left: slot.offsetLeft, width: slot.offsetWidth };
       });
     };
 
     const glideIndex = () => {
       const s = settingsRef.current;
-      if (s.hoverEffect === 'fill') return -1;
       if (s.hoverEffect === 'glide' && state.hover >= 0) return state.hover;
       return s.indicator === 'pill' ? s.activeIndex : -1;
     };
 
     const sync = () => {
-      const s = settingsRef.current;
       slotRefs.current.forEach((slot, index) => {
-        if (!slot) return;
-        const hovered = state.hover === index;
-        slot.toggleAttribute('data-lit', hovered);
-        slot.toggleAttribute('data-hover', hovered && s.hoverEffect === 'fill');
+        if (slot) slot.toggleAttribute('data-lit', state.hover === index);
       });
       root.toggleAttribute('data-focus', state.focus && state.hover >= 0);
-      root.toggleAttribute(
-        'data-dot-lit',
-        s.hoverEffect === 'fill' && state.hover >= 0 && state.hover === s.activeIndex
-      );
     };
 
     const render = () => {
       const glideEl = glideRef.current;
       const ink = inkRef.current;
-      const dot = dotRef.current;
       const width = Math.max(0, state.x1 - state.x0);
       const scale = state.press * state.pop;
       const target = rects[glideIndex()];
@@ -336,11 +174,6 @@ const PillNav = ({
         ink.style.clipPath = `inset(${inset}px ${trackWidth - center - half}px ${inset}px ${center - half}px round ${trackHeight / 2}px)`;
         ink.style.opacity = `${state.alpha}`;
       }
-      if (dot) {
-        const pull = clamp(Math.abs(state.dotVelocity) / 700, 0, 2.2);
-        dot.style.transform = `translate3d(${state.dotX}px, 0, 0) scaleX(${1 + pull})`;
-        dot.style.opacity = `${state.dotAlpha}`;
-      }
     };
 
     const tick = now => {
@@ -348,8 +181,7 @@ const PillNav = ({
       const s = settingsRef.current;
       const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
       last = now;
-      const index = glideIndex();
-      const target = rects[index];
+      const target = rects[glideIndex()];
       const zeta = 1 - 0.55 * s.bounce;
       const base = 520;
       let busy = false;
@@ -411,35 +243,6 @@ const PillNav = ({
       }
       if (Math.abs(state.press - pressTarget) > 0.0005 || Math.abs(state.pressVelocity) > 0.01) busy = true;
 
-      const dotTarget = s.indicator === 'dot' ? rects[s.activeIndex] : null;
-      if (dotTarget && !state.waiting) {
-        const center = dotTarget.left + dotTarget.width / 2;
-        if (state.dotAlpha < 0.02) {
-          state.dotX = center;
-          state.dotVelocity = 0;
-        }
-        if (reduce) {
-          state.dotX = center;
-          state.dotVelocity = 0;
-        } else {
-          const k = 360;
-          const steps = Math.ceil(dt / (1 / 240));
-          const h = dt / steps;
-          for (let i = 0; i < steps; i++) {
-            state.dotVelocity +=
-              (-k * (state.dotX - center) - 2 * (1 - 0.5 * s.bounce) * Math.sqrt(k) * state.dotVelocity) * h;
-            state.dotX += state.dotVelocity * h;
-          }
-        }
-        state.dotAlpha += (1 - state.dotAlpha) * (reduce ? 1 : 1 - Math.exp(-dt / 0.1));
-        if (Math.abs(state.dotX - center) > 0.05 || Math.abs(state.dotVelocity) > 0.5 || state.dotAlpha < 0.999)
-          busy = true;
-      } else {
-        state.dotAlpha += (0 - state.dotAlpha) * (reduce ? 1 : 1 - Math.exp(-dt / 0.1));
-        if (state.dotAlpha > 0.002) busy = true;
-        else state.dotAlpha = 0;
-      }
-
       render();
       if (busy) raf = requestAnimationFrame(tick);
     };
@@ -466,8 +269,7 @@ const PillNav = ({
         wake();
       },
       focus: (index, event) => {
-        const target = event?.target;
-        const visible = target instanceof Element && target.matches(':focus-visible');
+        const visible = event?.target instanceof Element && event.target.matches(':focus-visible');
         state.focus = visible;
         state.hover = visible ? index : state.hover;
         sync();
@@ -535,80 +337,30 @@ const PillNav = ({
       window.removeEventListener('pointercancel', engine.release);
       engineRef.current = null;
     };
-  }, [collapsed, items.length]);
+  }, [items.length]);
 
   useEffect(() => {
     engineRef.current?.refresh();
-  });
+  }, [activeIndex, hoverEffect, indicator]);
 
   useLayoutEffect(() => {
-    const root = rootRef.current;
-    const measureEl = measureRef.current;
-    if (!root || !measureEl) return undefined;
-    const evaluate = () => {
-      if (collapse === 'always' || collapse === 'never') {
-        setCollapsed(collapse === 'always');
-        return;
-      }
-      const parent = root.parentElement;
-      if (!parent) return;
-      const styles = getComputedStyle(parent);
-      const available =
-        parent.clientWidth - (parseFloat(styles.paddingLeft) || 0) - (parseFloat(styles.paddingRight) || 0);
-      const listWidth = measureListRef.current?.offsetWidth ?? 0;
-      const height = readVar(root, '--pn-h');
-      const pad = readVar(root, '--pn-pad');
-      const gap = readVar(root, '--pn-gap');
-      const inner = readVar(root, '--pn-inner');
-      const need = joined
-        ? pad * 2 + (hasLogo ? inner + 2 : 0) + listWidth
-        : (hasLogo ? height + gap : 0) + listWidth + pad * 2;
-      const next = need > available + 0.5;
-      if (introRef.current && next !== collapsed) pendingRef.current = next;
-      setCollapsed(next);
-    };
-    evaluate();
-    const observer = new ResizeObserver(evaluate);
-    if (root.parentElement) observer.observe(root.parentElement);
-    observer.observe(measureEl);
-    return () => observer.disconnect();
-  }, [collapse, collapsed, joined, hasLogo, size]);
-
-  useLayoutEffect(() => {
-    const root = rootRef.current;
-    if (!root || !introRef.current) return;
-    if (pendingRef.current !== null && pendingRef.current !== collapsed) return;
-    pendingRef.current = null;
+    if (!introRef.current) return;
     introRef.current = false;
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
-    const pop = (element, delay) =>
-      element?.animate(
-        [
-          { opacity: 0, transform: 'scale(0.6)' },
-          { opacity: 1, transform: 'scale(1)' }
-        ],
-        { duration: 700, delay, easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)', fill: 'backwards' }
-      );
-    const reveal = element => {
-      if (!element) return;
-      const width = element.offsetWidth;
-      const height = element.offsetHeight;
-      if (!width || !height) return;
-      element.animate(
+    const bar = barRef.current;
+    if (!bar) return;
+    const width = bar.offsetWidth;
+    const height = bar.offsetHeight;
+    if (width && height) {
+      bar.animate(
         [
           { clipPath: `inset(0px ${Math.max(0, width - height)}px 0px 0px round ${height / 2}px)` },
           { clipPath: `inset(0px 0px 0px 0px round ${height / 2}px)` }
         ],
         { duration: 760, delay: 90, easing: EASE_OUT, fill: 'backwards' }
       );
-    };
-    pop(logoRef.current, 0);
-    if (collapsed) {
-      pop(toggleRef.current, 120);
-      return;
     }
     slideRef.current = true;
-    reveal(joined ? root : barRef.current);
     slotRefs.current.forEach((slot, index) => {
       slot?.animate(
         [
@@ -618,260 +370,47 @@ const PillNav = ({
         { duration: 560, delay: 200 + index * 50, easing: EASE_OUT, fill: 'backwards' }
       );
     });
-  }, [collapsed, joined]);
-
-  useEffect(() => {
-    if (!collapsed && open) setOpen(false);
-  }, [collapsed, open]);
-
-  useLayoutEffect(() => {
-    const panel = panelRef.current;
-    const root = rootRef.current;
-    if (!panel || !root) return undefined;
-    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-    const width = panel.offsetWidth;
-    const height = panel.offsetHeight;
-    const header = joined ? root.offsetHeight : (toggleRef.current?.offsetHeight ?? 44);
-    const start = joined
-      ? `inset(0px 0px ${Math.max(0, height - header)}px 0px round ${header / 2}px)`
-      : `inset(0px 0px ${Math.max(0, height - header)}px ${Math.max(0, width - header)}px round ${header / 2}px)`;
-    const end = 'inset(0px 0px 0px 0px round 24px)';
-    const rows = panel.querySelectorAll('li');
-    const running = [];
-    if (open) {
-      if (reduce) return undefined;
-      running.push(panel.animate([{ clipPath: start }, { clipPath: end }], { duration: 560, easing: EASE_OUT }));
-      rows.forEach((row, index) => {
-        running.push(
-          row.animate(
-            [
-              { opacity: 0, transform: 'translateY(-8px)' },
-              { opacity: 1, transform: 'translateY(0)' }
-            ],
-            { duration: 420, delay: 90 + index * 40, easing: EASE_OUT, fill: 'backwards' }
-          )
-        );
-      });
-    } else {
-      if (reduce) {
-        setPanelShown(false);
-        return undefined;
-      }
-      const morph = panel.animate([{ clipPath: end }, { clipPath: start }], {
-        duration: 380,
-        easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
-        fill: 'forwards'
-      });
-      morph.onfinish = () => setPanelShown(false);
-      running.push(morph);
-      rows.forEach(row => {
-        running.push(row.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: 'forwards' }));
-      });
-    }
-    return () => {
-      running.forEach(animation => {
-        animation.onfinish = null;
-        animation.cancel();
-      });
-    };
-  }, [open, panelShown, joined]);
-
-  useEffect(() => {
-    if (!open) return undefined;
-    const onPointerDown = event => {
-      const target = event.target;
-      if (target instanceof Node && rootRef.current?.contains(target)) return;
-      setOpen(false);
-    };
-    const onKeyDown = event => {
-      if (event.key !== 'Escape') return;
-      setOpen(false);
-      toggleRef.current?.focus();
-    };
-    document.addEventListener('pointerdown', onPointerDown);
-    document.addEventListener('keydown', onKeyDown);
-    return () => {
-      document.removeEventListener('pointerdown', onPointerDown);
-      document.removeEventListener('keydown', onKeyDown);
-    };
-  }, [open]);
-
-  const spin = event => {
-    const mark = markRef.current;
-    if (!mark || event.pointerType === 'touch' || mark.getAnimations().length) return;
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
-    mark.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(360deg)' }], {
-      duration: 900,
-      easing: 'cubic-bezier(0.65, 0, 0.25, 1)'
-    });
-  };
-
-  const choose = (item, index, event) => {
-    onItemClick?.(item, index, event);
-    if (!controlled) setSelected(index);
-  };
-
-  const toggle = () => {
-    const next = !open;
-    if (next) setPanelShown(true);
-    setOpen(next);
-    onMenuToggle?.(next);
-  };
-
-  const link = (item, props, children) => {
-    if (!item.href) {
-      return (
-        <button type="button" {...props}>
-          {children}
-        </button>
-      );
-    }
-    return (
-      <LinkComponent href={item.href} {...props}>
-        {children}
-      </LinkComponent>
-    );
-  };
-
-  const face = item => (
-    <>
-      {item.icon}
-      {item.label}
-    </>
-  );
+  }, []);
 
   return (
-    <nav
-      ref={rootRef}
-      className={[ROOT, joined ? SURFACE : '', className].filter(Boolean).join(' ')}
-      data-layout={layout}
-      data-items={itemStyle}
-      data-collapsed={collapsed ? '' : undefined}
-      data-open={open ? '' : undefined}
-      data-panel={panelShown ? '' : undefined}
-      style={{ ...vars, ...style }}
-      aria-label={ariaLabel}
-    >
-      {logo && (
-        <span ref={logoRef} className={[LOGO, joined ? '' : SURFACE].filter(Boolean).join(' ')}>
-          <LinkComponent href={logoHref} className={LOGO_LINK} aria-label={logoAlt} onPointerEnter={spin}>
-            <span ref={markRef} className={MARK}>
-              {typeof logo === 'string' ? <img src={logo} alt="" draggable={false} /> : logo}
-            </span>
-          </LinkComponent>
-          {!joined && <span className={RIM} />}
-        </span>
-      )}
-
-      {!collapsed && (
-        <div ref={barRef} className={[BAR, joined ? '' : SURFACE].filter(Boolean).join(' ')}>
-          <div ref={trackRef} className={TRACK} onPointerLeave={() => engineRef.current?.leave()}>
-            <ul className={LIST}>
-              {items.map((item, index) => (
-                <li
-                  key={`${item.label}-${index}`}
-                  ref={element => {
-                    slotRefs.current[index] = element;
-                  }}
-                  className={SLOT}
-                  data-on={fill && indicator === 'pill' && index === activeIndex ? '' : undefined}
-                  onPointerEnter={event => engineRef.current?.enter(index, event)}
-                  onPointerDown={event => engineRef.current?.press(event)}
-                  onFocus={event => engineRef.current?.focus(index, event)}
-                  onBlur={() => engineRef.current?.blur()}
-                >
-                  {link(
-                    item,
-                    {
-                      className: ITEM,
-                      'aria-current': index === activeIndex ? 'page' : undefined,
-                      'aria-label': item.ariaLabel,
-                      onClick: event => choose(item, index, event)
-                    },
-                    <>
-                      {fill && <span className={FILL} aria-hidden="true" />}
-                      <span className={FACE}>{face(item)}</span>
-                      {fill && (
-                        <span className={FACE_ALT} aria-hidden="true">
-                          {face(item)}
-                        </span>
-                      )}
-                    </>
-                  )}
-                </li>
-              ))}
-            </ul>
-            {glide && <span ref={glideRef} className={GLIDE} aria-hidden="true" />}
-            {glide && (
-              <div ref={inkRef} className={INK} aria-hidden="true">
-                {items.map((item, index) => (
-                  <span key={`${item.label}-${index}`} className={INK_ITEM}>
-                    {face(item)}
-                  </span>
-                ))}
-              </div>
-            )}
-            {indicator === 'dot' && <span ref={dotRef} className={DOT} aria-hidden="true" />}
-          </div>
-          {!joined && <span className={RIM} />}
-        </div>
-      )}
-
-      {collapsed && (
-        <button
-          ref={toggleRef}
-          type="button"
-          className={[TOGGLE, joined ? TOGGLE_BARE : SURFACE].join(' ')}
-          aria-expanded={open}
-          aria-controls={panelId}
-          aria-label={open ? 'Close menu' : 'Open menu'}
-          onClick={toggle}
-        >
-          <span className={BURGER} aria-hidden="true">
-            <span className={LINE_TOP} />
-            <span className={LINE_BOTTOM} />
-          </span>
-          {!joined && <span className={RIM} />}
-        </button>
-      )}
-
-      {collapsed && panelShown && (
-        <div ref={panelRef} id={panelId} className={[PANEL, SURFACE].join(' ')}>
-          <ul className={MENU}>
+    <nav ref={rootRef} className={`${ROOT} ${className}`.trim()} style={{ ...vars, ...style }} aria-label={ariaLabel}>
+      <div ref={barRef} className={`${BAR} ${SURFACE}`}>
+        <div ref={trackRef} className={TRACK} onPointerLeave={() => engineRef.current?.leave()}>
+          <ul className={LIST}>
             {items.map((item, index) => (
-              <li key={`${item.label}-${index}`}>
-                {link(
-                  item,
-                  {
-                    className: ROW,
-                    'aria-current': index === activeIndex ? 'page' : undefined,
-                    tabIndex: open ? undefined : -1,
-                    onClick: event => {
-                      choose(item, index, event);
-                      setOpen(false);
-                      onMenuToggle?.(false);
-                    }
-                  },
-                  face(item)
-                )}
+              <li
+                key={`${item.label}-${index}`}
+                ref={element => {
+                  slotRefs.current[index] = element;
+                }}
+                className={SLOT}
+                onPointerEnter={event => engineRef.current?.enter(index, event)}
+                onPointerDown={event => engineRef.current?.press(event)}
+                onFocus={event => engineRef.current?.focus(index, event)}
+                onBlur={() => engineRef.current?.blur()}
+              >
+                <a
+                  href={item.href}
+                  className={ITEM}
+                  aria-current={index === activeIndex ? 'page' : undefined}
+                  onClick={() => !controlled && setSelected(index)}
+                >
+                  <span className={FACE}>{item.label}</span>
+                </a>
               </li>
             ))}
           </ul>
-          <span className={RIM} />
+          <span ref={glideRef} className={GLIDE} aria-hidden="true" />
+          <div ref={inkRef} className={INK} aria-hidden="true">
+            {items.map((item, index) => (
+              <span key={`${item.label}-${index}`} className={INK_ITEM}>
+                {item.label}
+              </span>
+            ))}
+          </div>
         </div>
-      )}
-
-      <div ref={measureRef} className={MEASURE} aria-hidden="true">
-        <div ref={measureListRef} className={LIST}>
-          {items.map((item, index) => (
-            <span key={`${item.label}-${index}`} className={INK_ITEM}>
-              {face(item)}
-            </span>
-          ))}
-        </div>
+        <span className={RIM} />
       </div>
-
-      {joined && <span className={ROOT_RIM} />}
     </nav>
   );
 };
