@@ -93,7 +93,6 @@ function App() {
                 { label: "Sponsors", href: "#second" },
                 { label: "Details", href: "#details" },
                 { label: "Organizers", href: "#organizers" },
-                { label: "Connect", href: "https://hackclub.enterprise.slack.com/archives/C0CBJT68171" },
                 { label: "Register", href: "https://docs.google.com/forms/d/e/1FAIpQLScF8G5HjINZx5b4ulPnZ7N5Ly30h4t9xGdVaWk2UocRqsythg/viewform?pli=1" }
               ]}
               activeHref="/"
