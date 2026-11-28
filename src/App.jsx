@@ -7,13 +7,14 @@ import info_d from "./assets/info_d.png";
 import kv from "./assets/kv.png";
 import logo from "./assets/touch_hindi.png";
 import our_sponsor from "./assets/our_sponsor.png";
-import mlh from "./assets/mlh-logo-black.png"
+import mlh from "./assets/mlh-logo-black.png";
 import organizers_t from "./assets/organizers_t.png";
 import aditya1 from "./assets/pics/aditya1.jpeg";
 import jassi1 from "./assets/pics/jassi1.jpeg";
 import aadarsh2 from "./assets/pics/aadarsh2.jpg";
-import nitik4 from "./assets/pics/nitik4.jpg"
-import aditya3 from "./assets/pics/aditya3.jpg"
+import nitik4 from "./assets/pics/nitik4.jpg";
+import school from "./assets/school.jpg"
+import aditya3 from "./assets/pics/aditya3.jpg";
 import jassi2 from "./assets/pics/jassi2.jpeg";
 import nitik2 from "./assets/pics/nitik2.jpeg";
 import aditya2 from "./assets/pics/aditya2.jpg";
@@ -49,14 +50,19 @@ const items = [
 const imageLogos = [
   { src: xyz, alt: ".xyz", title: ".xyz", href: "https://gen.xyz/" },
   { src: education, alt: "Shekunj Education", title: "Shekunj Education", href: "https://www.shekunj.com/" },
-  { src: mlh, alt: "MLH", title: "Major League Hacking", href: "https://www.mlh.com/" }
+  { src: mlh, alt: "MLH", title: "Major League Hacking", href: "https://www.mlh.com/" },
+  { src: school, alt: "N. K. Bagrodia Public School", title: "N. K. Bagrodia Public School", href: "https://nkbpsdwarka.com/" },
 ];
 
 function App() {
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
-    setIsMobile(/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent));
+    const mobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+    setIsMobile(mobile);
+    if (mobile) {
+      alert("this website took me ages and i mean ages and alot of effort to make so please open this on desktop for the most peak experience ever!!");
+    }
 
     const updateViewportHeight = () => {
       document.documentElement.style.setProperty("--app-height", `${window.innerHeight}px`);
@@ -103,7 +109,8 @@ function App() {
                 { label: "Sponsors", href: "#second" },
                 { label: "Details", href: "#details" },
                 { label: "Organizers", href: "#organizers" },
-                { label: "Register", href: "https://docs.google.com/forms/d/e/1FAIpQLScF8G5HjINZx5b4ulPnZ7N5Ly30h4t9xGdVaWk2UocRqsythg/viewform?pli=1" }
+                { label: "Register", href: "https://docs.google.com/forms/d/e/1FAIpQLScF8G5HjINZx5b4ulPnZ7N5Ly30h4t9xGdVaWk2UocRqsythg/viewform?pli=1" },
+                { label: "Contact Us", href: "https://docs.google.com/forms/d/e/1FAIpQLScF8G5HjINZx5b4ulPnZ7N5Ly30h4t9xGdVaWk2UocRqsythg/viewform?pli=1" }
               ]}
               activeHref="/"
               itemStyle="plain"
