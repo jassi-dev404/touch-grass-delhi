@@ -7,7 +7,7 @@ import info_d from "./assets/info_d.png";
 import kv from "./assets/kv.png";
 import logo from "./assets/touch_hindi.png";
 import our_sponsor from "./assets/our_sponsor.png";
-import more_info from "./assets/more_info.png";
+import mlh from "./assets/mlh-logo-black.png"
 import organizers_t from "./assets/organizers_t.png";
 import aditya1 from "./assets/pics/aditya1.jpeg";
 import jassi1 from "./assets/pics/jassi1.jpeg";
@@ -39,7 +39,7 @@ const items = [
 const imageLogos = [
   { src: xyz, alt: ".xyz", title: ".xyz", href: "https://gen.xyz/" },
   { src: education, alt: "Shekunj Education", title: "Shekunj Education", href: "https://www.shekunj.com/" },
-  { src: kv, alt: "Kv", title: "Kendriya Vidyalaya Sangathan", href: "https://no1delhicantt.kvs.ac.in/" }
+  { src: mlh, alt: "MLH", title: "Major League Hacking", href: "https://www.mlh.com/" }
 ];
 
 function App() {
@@ -146,11 +146,14 @@ function App() {
           />
           <hr></hr>
         </div>
-
-        <img
-          src={more_info}
-          className="object-cover transition-transform duration-500 hover:scale-110 z-30 w-[95%] md:w-[80%] mt-6 md:mt-0"
-        />
+        <br></br>
+        <br></br>
+        <br></br>
+        <br></br>
+        <br></br>
+        <br></br>
+        <br></br>
+        <br></br>
         <br></br>
         <br></br>
       </div>
