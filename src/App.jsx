@@ -91,7 +91,11 @@ function App() {
           font-display: swap;
         }
       `}</style>
-
+      <div id="sticky">
+        <hr></hr>
+        <p class="bg-white font-mono text-center font-bold text-xl">Touchgrass has been delayed to next year, we are sorry for the inconvenience :(</p>
+        <hr></hr>
+      </div>
       <div id="first" className="relative pb-16 md:pb-32 min-h-screen">
         <img
           id="logo"
