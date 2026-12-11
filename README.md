@@ -1,6 +1,9 @@
 # Touch Grass Delhi's Website
 ### Yes This Is The Repo For Touch Grass Delhi's Website, Made By Yours Truly ;P
 
+### LLM Usage:
+> I used llm code for style fixing on mobile and to just make the react bits code more efficient, the website design and almost all of the code is all human written.
+
 ### How to use On Local Machine
 
 
