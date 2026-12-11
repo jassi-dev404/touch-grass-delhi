@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import PillNav from "./PillNav";
-import LogoLoop from "./LogoLoop";
-import FlexCarousel from "./FlexCarousel";
+import PillNav from "./reactbits/PillNav";
+import LogoLoop from "./reactbits/LogoLoop";
+import FlexCarousel from "./reactbits/FlexCarousel";
 import Title from "./assets/Title.ttf";
 import info_d from "./assets/info_d.png";
 import kv from "./assets/kv.png";
@@ -106,7 +106,7 @@ function App() {
         />
 
         <div className="fixed top-0 inset-x-0 pt-4 md:pt-6 z-50 flex justify-center items-center px-2 pointer-events-none">
-          <div className="pointer-events-auto max-w-full overflow-x-auto scrollbar-none flex justify-center items-center mx-auto">
+          <div className="pointer-events-auto max-w-full overflow-x-auto scrollbar-none flex justify-center items-center mx-auto pt-10">
             <PillNav
               items={[
                 { label: "Start", href: "#first" },
